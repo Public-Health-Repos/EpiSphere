@@ -181,7 +181,7 @@ def run(store: Store, week: int, settings: Optional[Settings] = None) -> Report:
 
 def _calibration(used: List[_Week], s: Settings) -> Check:
     check = Check("calibration", "In ordinary weeks, counts behave the way the method expects: as often low as high, and rarely far above usual.",
-                  "If not, the line is in the wrong place: too many false flags, or too few outbreaks found.",
+                  "If not, the line is in the wrong place: too many false alarms, or too few outbreaks found.",
                   "Probability integral transform (PIT) of each week, randomised for counts (Czado, Gneiting and Held, 2009). "
                   "If the method is right, the values are spread evenly between 0 and 1. Chi-square test on 10 equal bins.", "", UNKNOWN)
     if len(used) < 100:
@@ -203,17 +203,17 @@ def _calibration(used: List[_Week], s: Settings) -> Check:
     elif worst <= 0.03:
         check.verdict = SMALL
         check.advice = ("Counts fall in the top tenth a little more often than expected (margin: no tenth more than 3 points from 10%). "
-                        "The next check shows whether this raises the false-flag rate.")
+                        "The next check shows whether this raises the false-alarm rate.")
     else:
         check.verdict = AGAINST
-        check.advice = ("Counts are in the top tenth more often than expected: expect more false flags than the test record shows." if top > 0.12 else
+        check.advice = ("Counts are in the top tenth more often than expected: expect more false alarms than the test record shows." if top > 0.12 else
                         "Counts fall unevenly against what is usual. Look at the next two checks to see whether it matters.")
     return check
 
 
 def _exceedances(used: List[_Week], s: Settings) -> Check:
     check = Check("exceedances", f"An ordinary week crosses the line about {s.alpha:.0%} of the time, as the method promises.",
-                  "This is the false-flag rate. If it is much higher, officers get more calls that find nothing.",
+                  "This is the false-alarm rate. If it is much higher, officers get more calls that find nothing.",
                   f"Share of weeks above the single-week line, compared with {s.alpha:.0%} by an exact one-sided binomial test. "
                   "Weeks an officer recorded as a real rise are left out; other outbreaks in the data also cross the line, so some excess is expected.", "", UNKNOWN)
     if len(used) < 100:
@@ -231,14 +231,14 @@ def _exceedances(used: List[_Week], s: Settings) -> Check:
                         "Some of them may be outbreaks nobody recorded; record what you find for each signal.")
     else:
         check.verdict = AGAINST
-        check.advice = (f"About {k / len(used) * 52:.1f} false flags per unit and disease a year, where {s.alpha * 52:.1f} was intended, unless many of these weeks were real outbreaks. "
+        check.advice = (f"About {k / len(used) * 52:.1f} false alarms per unit and disease a year, where {s.alpha * 52:.1f} was intended, unless many of these weeks were real outbreaks. "
                         "Record what you find for each signal: the checks then leave real rises out.")
     return check
 
 
 def _overdispersion(used: List[_Week]) -> Check:
     check = Check("overdispersion", "Counts vary more from week to week than pure chance (a Poisson distribution) would give, so the method must measure the extra spread.",
-                  "A method that assumes pure chance sets the line too low and raises many false flags. EpiSphere measures the spread, so this check confirms that doing so is needed.",
+                  "A method that assumes pure chance sets the line too low and raises many false alarms. EpiSphere measures the spread, so this check confirms that doing so is needed.",
                   "Score test for overdispersion against the fitted mean (Dean and Lawless, 1989): T = sum((y - m)^2 - y) / sqrt(2 sum m^2), standard normal under pure chance.", "", UNKNOWN)
     if len(used) < 100:
         check.result = "Not enough weeks to check."

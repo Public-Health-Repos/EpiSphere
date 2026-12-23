@@ -7,7 +7,7 @@
 For every method the same three questions are asked:
   1. Of the outbreaks that happened, how many did it flag while they were under way?
   2. How many weeks after the start did the first flag come?
-  3. How many false flags does one unit raise in a year when nothing is happening?
+  3. How many false alarms does one unit raise in a year when nothing is happening?
 """
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ def common_practice(series: Series) -> Flags:
 # The script that measured it is in the history of this repository at commit bc45515 (core/benchmark.py --legacy).
 OLD_ENGINE = {
     "units": 10,
-    "rows": [  # pattern, outbreaks found, weeks to first flag, false flags per unit per year
+    "rows": [  # pattern, outbreaks found, weeks to first flag, false alarms per unit per year
         ("common", 1.00, 1.0, 41.4), ("moderate", 1.00, 1.0, 37.2), ("low", 1.00, 1.0, 22.0), ("rare", 1.00, 1.0, 9.8),
     ],
 }
@@ -94,7 +94,7 @@ def table(results) -> str:
     out = []
     for name, rows in results:
         out.append(f"### {name}\n")
-        out.append("| Disease pattern | Outbreaks found | Small | Medium | Large | Weeks to first flag | False flags per unit per year |")
+        out.append("| Disease pattern | Outbreaks found | Small | Medium | Large | Weeks to first flag | False alarms per unit per year |")
         out.append("|---|---|---|---|---|---|---|")
         for r in rows:
             f = r["found"]
@@ -147,7 +147,7 @@ def record(results, units: int) -> dict:
 def old_engine_table() -> str:
     by_name = {s.name: s for s in SCENARIOS}
     out = [f"### The engine EpiSphere used before (removed), {OLD_ENGINE['units']} units per pattern\n",
-           "| Disease pattern | Outbreaks found | Weeks to first flag | False flags per unit per year |", "|---|---|---|---|"]
+           "| Disease pattern | Outbreaks found | Weeks to first flag | False alarms per unit per year |", "|---|---|---|---|"]
     for name, found, delay, false in OLD_ENGINE["rows"]:
         out.append(f"| {by_name[name].describes} | {found:.0%} | {delay} | {false:.1f} |")
     return "\n".join(out) + "\n"
@@ -155,11 +155,11 @@ def old_engine_table() -> str:
 
 READING = """## How to read this
 
-A district officer watching 20 units and 10 diseases follows 200 series. At 0.6 false flags per series per year that is about two false flags a week across the district, which a person can check. At 3 to 5 it is twelve to twenty a week, and at 20 to 40 it is more than a hundred a week, which nobody can.
+A district officer watching 20 units and 10 diseases follows 200 series. At 0.6 false alarms per series per year that is about two false alarms a week across the district, which a person can check. At 3 to 5 it is twelve to twenty a week, and at 20 to 40 it is more than a hundred a week, which nobody can.
 
 The earlier engine found every outbreak only because it flagged most weeks. It was run the way its own service ran it: every day, on the last 60 days of daily counts, with a week counted as flagged if any of its days was. Its figures are a record: the engine has been removed, and the script that measured it is in this repository's history at commit bc45515.
 
-Small outbreaks, whose peak is only twice the usual week-to-week spread, are hard for any method to see in a single unit. EpiSphere finds about half to two thirds of them; common practice finds a few more at five to eight times the false flags for the three commoner patterns.
+Small outbreaks, whose peak is only twice the usual week-to-week spread, are hard for any method to see in a single unit. EpiSphere finds about half to two thirds of them; common practice finds a few more at five to eight times the false alarms for the three commoner patterns.
 
 ## What this does not show
 

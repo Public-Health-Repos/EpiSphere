@@ -31,7 +31,7 @@ DOCS: List[Tuple[str, str, str, str]] = [
     ("trial-results", "research/results/trials.md", "Trial results",
      "Every pre-specified comparison and its verdict, including the ones that did not come out as hoped."),
     ("benchmark", "BENCHMARK.md", "Benchmark record",
-     "How often each method found outbreaks, and how many false flags it raised, on simulated district reports."),
+     "How often each method found outbreaks, and how many false alarms it raised, on simulated district reports."),
     ("partner-trial", "research/PARTNER_TRIAL.md", "Partner trial protocol",
      "How EpiSphere will be tested with partners on real district reports, and what would make it confirmed."),
 ]

@@ -663,10 +663,10 @@ EpiSphere compares it with what is usual for all of those weeks together. The <a
                            f'<td class="num">{m["district"]}</td></tr>' for m in record["methods"])
             short = lambda name: name.split(":")[0]  # noqa: E731
             drawn = charts.range_bars([(short(m["name"]), m["district_range"][0], m["district_range"][1]) for m in record["methods"]],
-                                      "False flags a week across a district of 200 series, for each method", "a week")
-            table = f"""<figure class="figure-card"><figcaption>False flags a week for an officer watching 20 units and 10 diseases. Fewer is better: each one is a call that finds nothing.</figcaption>{drawn}</figure>
+                                      "False alarms a week across a district of 200 series, for each method", "a week")
+            table = f"""<figure class="figure-card"><figcaption>False alarms a week for an officer watching 20 units and 10 diseases. Fewer is better: each one is a call that finds nothing.</figcaption>{drawn}</figure>
 <div tabindex="0" class="table-wrap how-table"><table><thead><tr><th>Method</th><th class="num">Outbreaks found</th><th class="num">Weeks to first flag</th>
-<th class="num">False flags per unit per year</th><th class="num">False flags a week in a district of 200 series</th></tr></thead><tbody>{rows}</tbody></table></div>
+<th class="num">False alarms per unit per year</th><th class="num">False alarms a week in a district of 200 series</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="small">{esc(record["note"])}</p>"""
         body = f"""<h1>How it works</h1>
 <p class="lede">EpiSphere does one job. Each week it looks at the counts every unit reported and says which ones need a person to look.</p>
@@ -682,9 +682,9 @@ EpiSphere compares it with what is usual for all of those weeks together. The <a
 <li>A missing report is never treated as zero cases.</li><li>Fewer than three cases never raise a signal, except for diseases where every case counts.</li>
 <li>Every answer shows the count, what was usual and the line it was compared with.</li><li>It stores weekly counts only. There is nowhere to put a patient's name.</li></ul></div></section>
 <section class="block"><div class="block-head"><h2>Does it work? The test record</h2>
-<p>A method that flags everything finds every outbreak. So each method is scored on two things at once: how many outbreaks it finds, and how many false flags it costs.</p></div>{table}</section>
+<p>A method that flags everything finds every outbreak. So each method is scored on two things at once: how many outbreaks it finds, and how many false alarms it costs.</p></div>{table}</section>
 <section class="block"><div class="block-head"><h2>Do its assumptions hold for your district?</h2>
-<p>The test record above uses simulated reports. The <a href="/checks">model checks</a> test the method's assumptions on your own reports: whether ordinary weeks behave as it expects, whether false flags come as often as promised, and whether late reports carry missed weeks' cases.</p></div></section>
+<p>The test record above uses simulated reports. The <a href="/checks">model checks</a> test the method's assumptions on your own reports: whether ordinary weeks behave as it expects, whether false alarms come as often as promised, and whether late reports carry missed weeks' cases.</p></div></section>
 <section class="block" id="limits"><div class="block-head"><h2>What it cannot tell you</h2></div><ul class="checks plain">{"".join(f"<li>{esc(l)}</li>" for l in LIMITS)}</ul></section>"""
         return self.page("How it works", body, "how")
 

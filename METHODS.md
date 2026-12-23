@@ -34,10 +34,10 @@ is: which of these counts are higher than usual, by enough that a person should
 look? This is *prospective aberration detection*, reviewed by Unkel et al. (2012)
 and Buckeridge (2007).
 
-Two errors matter. Missing an outbreak costs lives. A false flag costs an
+Two errors matter. Missing an outbreak costs lives. A false alarm costs an
 officer's time, and too many of them teach officers to ignore flags. A method is
 therefore judged by both: how many outbreaks it finds *for a fixed number of
-false flags* (Bédubourg and Le Strat, 2017).
+false alarms* (Bédubourg and Le Strat, 2017).
 
 Three features of district reports in many African settings shape the method:
 
@@ -202,12 +202,12 @@ against a margin stated in advance: *Holds*, *Small departure* or *Does not hold
 
 | # | Assumption | If it fails | Test | Margin for "small" |
 |---|---|---|---|---|
-| A1 | Ordinary weeks follow the predicted distribution (calibration) | Too many or too few false flags | Randomised probability integral transform, χ² on 10 bins (Czado, Gneiting and Held, 2009) | No tenth more than 3 points from 10% |
-| A2 | An ordinary week crosses the single-week line about 1% of the time | More false flags than promised | Exact one-sided binomial test | Up to 2.5% |
+| A1 | Ordinary weeks follow the predicted distribution (calibration) | Too many or too few false alarms | Randomised probability integral transform, χ² on 10 bins (Czado, Gneiting and Held, 2009) | No tenth more than 3 points from 10% |
+| A2 | An ordinary week crosses the single-week line about 1% of the time | More false alarms than promised | Exact one-sided binomial test | Up to 2.5% |
 | A3 | Counts vary more than Poisson (so a dispersion must be estimated) | None: EpiSphere estimates it either way | Score test of Dean and Lawless (1989) | Reported only |
 | A4 | Given the season, ordinary weeks are independent | The two-weeks-running rule fires more often than 1% | Ljung–Box test at lags 1–4, summed over series (Ljung and Box, 1978) | Mean lag-1 correlation below 0.1 |
 | A5 | The same weeks in earlier years predict better than recent weeks | The season adds nothing | Logarithmic score (Gneiting and Raftery, 2007), tested with Diebold and Mariano (1995) | Reported only |
-| A6 | Reports after silent weeks carry the missed weeks' cases (or not, if the rule is off) | Missed outbreaks after a gap, or false flags | Share of missed weeks' usual cases in the next report, 95% CI; compared with 30% | — |
+| A6 | Reports after silent weeks carry the missed weeks' cases (or not, if the rule is off) | Missed outbreaks after a gap, or false alarms | Share of missed weeks' usual cases in the next report, 95% CI; compared with 30% | — |
 | A7 | Units of a district share the timing of the season | A new unit borrows the wrong season | Correlation of each unit's seasonal baseline with the district's | Median at least 0.5 |
 
 **What the checks found during development.** On simulated reports whose missed
@@ -215,7 +215,7 @@ weeks' cases all arrive late, the calibration check (A1) failed (χ² p < 0.001,
 too few counts in the top tenth): past catch-up reports were raising the
 baseline. Leaving them out (3.1, "clean history") restored calibration
 (p = 0.18, 0.49 and 0.02 on three simulated districts) and brought the
-false-flag rate to 1.0–1.1% against the promised 1%. The checks also flag a
+false-alarm rate to 1.0–1.1% against the promised 1%. The checks also flag a
 wrong setting: with the catch-up rule on where cases are lost, A1 and A6 both
 fail. These cases are in `tests/test_checks.py`.
 
@@ -227,7 +227,7 @@ which is what the partner trials are for.
 ## 6. Methods we considered and did not adopt
 
 Every method below was implemented from its published description and tested
-on the same simulated reports, at the same false-flag budget (exploratory
+on the same simulated reports, at the same false-alarm budget (exploratory
 results: `research/results/exploratory-*.md`; confirmatory: trials T3 and T5 in
 `research/results/trials.md`). The code is in `research/bakeoff.py`.
 
@@ -238,7 +238,7 @@ results: `research/results/exploratory-*.md`; confirmatory: trials T3 and T5 in
 | Farrington (1996) | Farrington et al. (1996) | 59–73% | Not adopted; its reference weeks and reweighting are used |
 | Improved Farrington | Noufaily et al. (2013) | Trial T3: 62–79% with late reports (EpiSphere 84–87%), 83–85% without (EpiSphere 82–87%) | Not adopted as a whole; its negative binomial and reweighting ideas are used |
 | Seasonal regression (Serfling type) | Serfling (1963) | Trial T3: 66–81% with late reports; 85–86% without, **better than EpiSphere with 15% of weeks missing and no late reports** (−3.3 points) | Not adopted: needs a regression fit per week and loses more when reports are late; with the catch-up rule off, as the model checks advise when no case is late, EpiSphere was as good (trial T7) |
-| Isolation forest | Liu, Ting and Zhou (2008) | Trial T5: 68.8% against EpiSphere's 87.8% | Not adopted: unsupervised, no calibrated false-flag rate |
+| Isolation forest | Liu, Ting and Zhou (2008) | Trial T5: 68.8% against EpiSphere's 87.8% | Not adopted: unsupervised, no calibrated false-alarm rate |
 | Gradient-boosted trees, Poisson loss | Friedman (2001); Ke et al. (2017) | Trial T5: 68.7% against 87.8%; 56% for new units (exploratory) | Not adopted: worse, much slower, needs scikit-learn |
 | Neural network (multi-layer perceptron) | Rumelhart, Hinton and Williams (1986) | Trial T5: 69.5% against 87.8% | Not adopted: worse, harder to explain |
 | A floor of 3 cases on what counts as a past outbreak | Our candidate fix for rare diseases | Trial T6: as good in outbreaks found (−1.9 and −2.1 points), but the rarest pattern crossed the 1% line in 0.4% of ordinary weeks, against 0.8–0.9% without it | Not adopted, by the rule set before the trial: it moved the rarest pattern further from 1% |
@@ -246,7 +246,7 @@ results: `research/results/exploratory-*.md`; confirmatory: trials T3 and T5 in
 
 Machine learning was not rejected on principle. On these data the models had
 nothing to learn that a seasonal count model does not already capture, they give
-no calibrated false-flag rate, and an officer cannot be told *why* a week was
+no calibrated false-alarm rate, and an officer cannot be told *why* a week was
 flagged. The harness stays in the repository, so that any model can be re-tested,
 on real data too, by anyone.
 
@@ -256,7 +256,7 @@ on real data too, by anyone.
   guided the design. Their results are kept, labelled exploratory.
 - **Confirmatory trials** follow a protocol written before they ran
   (`research/TRIALS.md`, ADEMP structure of Morris, White and Crowther, 2019):
-  fresh seeds, 10 replications, equal false-flag budget, paired McNemar tests with
+  fresh seeds, 10 replications, equal false-alarm budget, paired McNemar tests with
   Holm correction, verdicts fixed in advance. Results:
   `research/results/trials.md`.
 - **Model checks** (section 5) test the assumptions on each district's own data.
@@ -276,7 +276,7 @@ checksums.
 ### 7.1 What the confirmatory trials found
 
 All on simulated reports, 10 repeats each (3 for machine learning), every
-method held to 0.6 false flags per unit per year. Full tables:
+method held to 0.6 false alarms per unit per year. Full tables:
 `research/results/trials.md`. 25 of the 27 comparisons of the main protocol
 came out as hoped; both amendments came out as hoped.
 
@@ -302,7 +302,7 @@ as the model checks advise.
   outbreaks may have shapes, and real reports errors, that it does not include.
 - The two-weeks-running rule assumes independence between ordinary weeks (A4).
   Where the check finds strong week-to-week correlation, that rule raises more
-  false flags than promised.
+  false alarms than promised.
 - The catch-up rule cannot tell a catch-up report from an outbreak that began
   during the silence; it lowers sensitivity just after a gap if missed weeks'
   cases are in fact lost. The check A6 says which setting fits.

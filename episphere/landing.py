@@ -71,7 +71,7 @@ def page(store: Store, week: int, link: Callable[[str], str]) -> str:
     trials = _trials(json.loads(evidence_path.read_text())) if evidence_path.exists() else ""
     ours, common = record["methods"][0], record["methods"][1]
     bars = charts.range_bars([("EpiSphere", *ours["district_range"]), ("Common rule", *common["district_range"])],
-                             "False flags a week across a district of 200 series: EpiSphere and a common rule", "a week")
+                             "False alarms a week across a district of 200 series: EpiSphere and a common rule", "a week")
     chips = "".join(f'<span class="chip {STATE_CLASS[k]}">{esc(v)}</span>' for k, v in OUTCOMES.items())
     questions = "".join(f"<li>{esc(q)}</li>" for q in QUESTIONS)
     demo = esc(link("/"))
@@ -139,8 +139,8 @@ def page(store: Store, week: int, link: Callable[[str], str]) -> str:
 <p class="kicker">Does it work?</p><h2>As many outbreaks found, with far fewer false alarms</h2>
 <p>A method that flags everything finds every outbreak. So we scored EpiSphere on two things at once, on simulated reports that held outbreaks of known date and size.</p>
 <div class="stats"><div><strong>{esc(ours["found"])}</strong><span>of outbreaks found. A common rule found {esc(common["found"])}.</span></div>
-<div><strong>{esc(ours["district"])}</strong><span>false flags a week across a district. The common rule gave {esc(common["district"])}.</span></div></div>
-<figure class="figure-card" tabindex="0"><figcaption>False flags a week for an officer watching 20 units and 10 diseases. Fewer is better: each one is a call that finds nothing.</figcaption>{bars}</figure>
+<div><strong>{esc(ours["district"])}</strong><span>false alarms a week across a district. The common rule gave {esc(common["district"])}.</span></div></div>
+<figure class="figure-card" tabindex="0"><figcaption>False alarms a week for an officer watching 20 units and 10 diseases. Fewer is better: each one is a call that finds nothing.</figcaption>{bars}</figure>
 <p class="small">Tested on simulated reports. The common rule is the mean plus two standard deviations of the last eight weeks.
 <a href="evidence/benchmark/">Read the full test record</a>.</p>
 {trials}

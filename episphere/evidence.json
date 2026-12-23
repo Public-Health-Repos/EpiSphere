@@ -13,7 +13,7 @@
    "label": "of outbreaks found at health units with one year of reports, borrowing the district's season or not. Verdict: Better."
   }
  ],
- "intro": "Each change was tested against the method it improves on, and EpiSphere against the methods health agencies use, in trials whose rules were written before they ran: 10 independent repeats, every method held to the same number of false flags, both methods scored on the same outbreaks.",
+ "intro": "Each change was tested against the method it improves on, and EpiSphere against the methods health agencies use, in trials whose rules were written before they ran: 10 independent repeats, every method held to the same number of false alarms, both methods scored on the same outbreaks.",
  "note": "When no report was late, EpiSphere with its catch-up rule on was behind or could not be separated from the best methods in 2 of 4 comparisons (Inconclusive against Improved Farrington, 15% of weeks missing; Worse against Seasonal regression, 15% of weeks missing). Set as its own model checks advise, with the rule off, it was as good as or better than them in 4 of 4 (trial T7, added before it ran). The gains come from reading late reports and new units correctly. Simulated reports only.",
  "trials": 27,
  "as_hoped": 25

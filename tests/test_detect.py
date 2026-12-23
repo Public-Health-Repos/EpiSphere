@@ -120,7 +120,7 @@ def test_false_flags_stay_rare_on_simulated_units():
                 if t not in busy:
                     weeks += 1
                     flags += assess(series.counts, t).status == "signal"
-    assert 52 * flags / weeks < 1.5  # fewer than one and a half false flags per unit per year
+    assert 52 * flags / weeks < 1.5  # fewer than one and a half false alarms per unit per year
 
 
 def test_settings_change_the_answer():

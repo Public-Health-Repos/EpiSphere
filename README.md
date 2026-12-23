@@ -142,9 +142,9 @@ The method is in [`episphere/detect.py`](episphere/detect.py) and [`episphere/di
 
 ## Does it work?
 
-A method that flags everything finds every outbreak. So each method is scored on two things at once: how many outbreaks it finds, and how many false flags it costs.
+A method that flags everything finds every outbreak. So each method is scored on two things at once: how many outbreaks it finds, and how many false alarms it costs.
 
-| Method | Outbreaks found | Weeks to first flag | False flags per unit per year | False flags a week in a district of 200 series |
+| Method | Outbreaks found | Weeks to first flag | False alarms per unit per year | False alarms a week in a district of 200 series |
 |---|---|---|---|---|
 | EpiSphere | 85% to 92% | 2 | 0.5 to 0.7 | 2 to 3 |
 | Common practice (mean plus two standard deviations of the last eight weeks) | 74% to 92% | 1 to 2 | 0.5 to 5.0 | 2 to 19 |
@@ -152,7 +152,7 @@ A method that flags everything finds every outbreak. So each method is scored on
 
 **These figures come from simulated reports, not real ones.** The full tables, and how to read them, are in [BENCHMARK.md](BENCHMARK.md).
 
-**Against the methods health agencies use.** In trials whose rules were written before they ran (10 repeats, every method held to the same number of false flags), EpiSphere found more outbreaks than improved Farrington, seasonal regression, Farrington (1996) and EARS C2 in all 8 comparisons where missed weeks' cases arrive late, and more than three machine-learning models. With complete, on-time reports it was as good as the best of them, not better, once its catch-up rule was switched off as its model checks advise; with the rule left on and 15% of weeks missing, it was 3.3 points behind seasonal regression. Summary: [METHODS.md, section 7.1](METHODS.md#71-what-the-confirmatory-trials-found).
+**Against the methods health agencies use.** In trials whose rules were written before they ran (10 repeats, every method held to the same number of false alarms), EpiSphere found more outbreaks than improved Farrington, seasonal regression, Farrington (1996) and EARS C2 in all 8 comparisons where missed weeks' cases arrive late, and more than three machine-learning models. With complete, on-time reports it was as good as the best of them, not better, once its catch-up rule was switched off as its model checks advise; with the rule left on and 15% of weeks missing, it was 3.3 points behind seasonal regression. Summary: [METHODS.md, section 7.1](METHODS.md#71-what-the-confirmatory-trials-found).
 
 **Status: on trial.** EpiSphere's method has so far been tested on simulated reports only. Partner trials on real reports follow a protocol frozen before any data are seen: [research/PARTNER_TRIAL.md](research/PARTNER_TRIAL.md). Until a body outside the Africa Public Health Task Force confirms the results, treat them as promising, not proven.
 
@@ -197,7 +197,7 @@ EpiSphere was rebuilt from one question: what does a district officer need on Mo
 
 | Removed | Why |
 |---|---|
-| The earlier detection engine | It raised 10 to 41 false flags per unit per year. A district of 200 series would see 38 to 159 a week, which nobody can check. |
+| The earlier detection engine | It raised 10 to 41 false alarms per unit per year. A district of 200 series would see 38 to 159 a week, which nobody can check. |
 | Patient records (names, record numbers, dates of birth) | Finding which counts need a call does not need them, and holding them is a risk to the people in them. |
 | The forecasting model | It was a placeholder that had not been trained or tested. |
 | The five services it ran on: a TimescaleDB database, Redis, a separate back end, a separate front end and the n8n workflow engine, all under Docker | One officer with one laptop cannot keep five services running. Everything is now one Python package and one file. |
