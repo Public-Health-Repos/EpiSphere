@@ -16,7 +16,7 @@ from .theme import BUTTON as THEME_BUTTON, HEAD as THEME_HEAD
 from .store import OUTCOMES, Store
 from .web import SOURCE, STATE_CLASS, plural, signal_card
 
-OWNER_SITE = "https://moseschisunka.github.io/Africa-Public-Health-Task-Force/"
+OWNER_SITE = "https://public-health-repos.github.io/Africa-Public-Health-Task-Force/"
 TELL_US = OWNER_SITE + "software/#feedback"
 PILOT = OWNER_SITE + "breakthroughs/#access"
 

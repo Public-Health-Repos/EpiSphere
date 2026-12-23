@@ -4,9 +4,9 @@
 
 EpiSphere is for the district surveillance officer who receives hundreds of weekly disease counts and has to decide which ones to follow up. It reads the counts every health unit reported, compares each one with what is usual for that unit at that time of year, and lists the few that a person should check. It also lists the units that sent nothing, because a missing report is not zero cases.
 
-- **[Try it on your own data](https://moseschisunka.github.io/EpiSphere/try/)**, in your browser. Nothing to install, and your reports stay on your computer.
-- [See it with made-up data](https://moseschisunka.github.io/EpiSphere/demo/) first.
-- [What it is for, and why it matters now](https://moseschisunka.github.io/EpiSphere/).
+- **[Try it on your own data](https://public-health-repos.github.io/EpiSphere/try/)**, in your browser. Nothing to install, and your reports stay on your computer.
+- [See it with made-up data](https://public-health-repos.github.io/EpiSphere/demo/) first.
+- [What it is for, and why it matters now](https://public-health-repos.github.io/EpiSphere/).
 
 Then [tell us](#tell-us-how-it-went) whether it worked and what to improve.
 
@@ -30,7 +30,7 @@ A signal is a reason to check. It is not a declared outbreak.
 
 ## Try it on your own data, in your browser
 
-Open <https://moseschisunka.github.io/EpiSphere/try/>, choose **Add reports**, and give it a CSV file of weekly counts. The file format is described [below](#use-it-on-your-own-computer).
+Open <https://public-health-repos.github.io/EpiSphere/try/>, choose **Add reports**, and give it a CSV file of weekly counts. The file format is described [below](#use-it-on-your-own-computer).
 
 This copy of EpiSphere runs inside your browser. The website it comes from only serves files: it has no way to receive your reports, and they are never sent to it or to anyone else. They are kept in your browser's own storage on that computer, so they are still there when you come back. From the bar at the top you can save a copy of them as a file, or remove them from the browser.
 
@@ -44,7 +44,7 @@ EpiSphere gets better only when the people who do this work tell us what happene
 2. What did it miss, and what did it flag that turned out to be nothing?
 3. What was hard, and what would you change?
 
-[Open an issue](https://github.com/moseschisunka/EpiSphere/issues/new/choose), or use the form on the [task force's website](https://moseschisunka.github.io/Africa-Public-Health-Task-Force/software/#feedback). Tell us in words. Please do not send patient details.
+[Open an issue](https://github.com/Public-Health-Repos/EpiSphere/issues/new/choose), or use the form on the [task force's website](https://public-health-repos.github.io/Africa-Public-Health-Task-Force/software/#feedback). Tell us in words. Please do not send patient details.
 
 ## See it with made-up data on your own computer
 
@@ -230,4 +230,4 @@ It is open source under the [GNU Affero General Public License, version 3](LICEN
 - Anyone who passes on a changed version, or runs a changed version as a service for other people, must publish their changes under the same licence.
 - The Task Force's copyright notice must be kept.
 
-The names "EpiSphere" and "Africa Public Health Task Force" are not part of the licence: a changed version must not be presented as the Task Force's own. The full notice is in [NOTICE](NOTICE). To reach the Task Force, use [its website](https://moseschisunka.github.io/Africa-Public-Health-Task-Force/).
+The names "EpiSphere" and "Africa Public Health Task Force" are not part of the licence: a changed version must not be presented as the Task Force's own. The full notice is in [NOTICE](NOTICE). To reach the Task Force, use [its website](https://public-health-repos.github.io/Africa-Public-Health-Task-Force/).

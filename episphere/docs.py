@@ -20,7 +20,7 @@ from . import __owner__, __version__
 from .theme import BUTTON as THEME_BUTTON, HEAD as THEME_HEAD
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = "https://github.com/moseschisunka/EpiSphere"
+SOURCE = "https://github.com/Public-Health-Repos/EpiSphere"
 
 # slug, file in the repository, title on the website, one line on what it holds; in the order to read them
 DOCS: List[Tuple[str, str, str, str]] = [

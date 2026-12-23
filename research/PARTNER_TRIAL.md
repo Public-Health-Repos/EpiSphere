@@ -390,12 +390,16 @@ on trial, and its description says what was found.
 | Phase 2, optional (section 11) | Partner, with task force | 26 weeks or more |
 
 To join, partners can contact the task force through
-<https://moseschisunka.github.io/Africa-Public-Health-Task-Force/breakthroughs/#access>.
+<https://public-health-repos.github.io/Africa-Public-Health-Task-Force/breakthroughs/#access>.
 
 ## 17. Deviations
 
 Every change after this protocol was frozen is listed here, with its date and
-reason. None yet.
+reason.
+
+- **23 December 2026.** The task force's web address in section 16 was updated,
+  because the website moved. Nothing about the design, the analysis or the criteria
+  changed, and no partner's data had been received or seen.
 
 ## 18. References
 

@@ -22,8 +22,8 @@ from .theme import BUTTON as THEME_BUTTON, HEAD as THEME_HEAD
 from .store import OUTCOMES, Store
 
 STATIC = Path(__file__).parent / "static"
-SOURCE = "https://github.com/moseschisunka/EpiSphere"
-EVIDENCE = "https://moseschisunka.github.io/EpiSphere/evidence/"   # the methods, protocols and results as pages
+SOURCE = "https://github.com/Public-Health-Repos/EpiSphere"
+EVIDENCE = "https://public-health-repos.github.io/EpiSphere/evidence/"   # the methods, protocols and results as pages
 MAX_UPLOAD = 12 * 1024 * 1024
 STATE_CLASS = {"new": "new", "checking": "checking", "real": "real", "not_real": "closed"}
 STATE_LABEL = {"new": "New", **OUTCOMES}

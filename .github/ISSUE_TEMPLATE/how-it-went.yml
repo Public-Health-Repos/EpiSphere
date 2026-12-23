@@ -8,7 +8,7 @@ body:
       value: |
         Thank you. Issues here are public, so tell us in words and **do not include patient details, names of patients or your data file**.
         If you would rather not post in public, use the form on the task force's website instead:
-        https://moseschisunka.github.io/Africa-Public-Health-Task-Force/software/#feedback
+        https://public-health-repos.github.io/Africa-Public-Health-Task-Force/software/#feedback
   - type: dropdown
     id: where
     attributes:
